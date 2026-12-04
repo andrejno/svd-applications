@@ -1,29 +1,14 @@
 # SVD, na djelu.
 
-Interaktivni laboratorij singularne dekompozicije na hrvatskom jeziku. Namijenjen je studentima koji poznaju zapis **A = UΣVᵀ** i tek upoznaju njegove primjene.
+Interaktivni laboratorij singularne dekompozicije. Namijenjen je studentima koji poznaju zapis **A = UΣVᵀ** i tek upoznaju njegove primjene.
 
 ## Pokretanje
 
-Otvorite `index.html` u suvremenom pregledniku. Datoteke i mape iz paketa trebaju ostati zajedno. Svi pokusi, fotografije i model za znamenke uključeni su u paket.
+Otvorite `index.html` u pregledniku. Datoteke i mape iz paketa trebaju ostati zajedno. Svi pokusi, fotografije i model za znamenke uključeni su u paket.
 
 Stranica radi bez instalacije, poslužitelja, računa i internetske veze. Za interaktivnost je potreban uključen JavaScript. Poveznice na literaturu otvaraju vanjske stranice. Učitane slike i nacrtane znamenke obrađuju se u pregledniku.
 
 Za najjednostavnije lokalno otvaranje dostupna je i samostalna datoteka **SVD-laboratorij.html**, koja sadrži cijelu stranicu.
-
-## Objava na GitHub Pagesu
-
-1. Na GitHubu napravite repozitorij, primjerice `svd-laboratorij`.
-2. Raspakirajte ZIP i učitajte njegov **sadržaj** u korijensku mapu repozitorija. `index.html` treba biti odmah u korijenu, uz mape `assets`, `js` i `data`.
-3. Otvorite **Settings → Pages**.
-4. Pod **Build and deployment** odaberite **Deploy from a branch**.
-5. Odaberite granu **main**, mapu **/ (root)** i pritisnite **Save**.
-6. Otvorite adresu koju GitHub prikaže nakon objave.
-
-Sve poveznice na vlastite datoteke relativne su, pa stranica radi i unutar podmape projektnog repozitorija. U paketu je datoteka `.nojekyll`.
-
-Druga mogućnost: samostalnu datoteku `SVD-laboratorij.html` preimenujte u `index.html` i objavite samo nju. Sav je sadržaj ugrađen u tu datoteku.
-
-[Službene upute za GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ## Deset interaktivnih pokusa
 
@@ -65,19 +50,5 @@ Izvori i licencije fotografija i skupa znamenki navedeni su u `SOURCES.md` te u 
 - `SOURCES.md` — literatura, izvori i licencije
 - `tools/` — priprema modela i samostalne HTML inačice
 - `tests/` — numeričke provjere
-
-## Provjere i ponovljivost
-
-Za uporabu stranice nisu potrebni Node.js ni Python. Razvojne provjere mogu se pokrenuti ovako:
-
-```sh
-node tests/numerics.cjs
-node tests/digits.cjs
-node tests/applications.cjs
-```
-
-Numeričke provjere obuhvaćaju rekonstrukciju i ortogonalnost SVD-a, pravokutne i singularne matrice, odvojenost skupa za učenje i provjeru znamenki, projekcijske pogreške, latentno pretraživanje, dopunjavanje ocjena i regularizaciju.
-
-`tools/train_digits.py` ponovno priprema model za znamenke uz instalirane NumPy i scikit-learn. `tools/build_standalone.py` stvara samostalnu HTML datoteku iz trenutačnih datoteka stranice uz standardni Python.
 
 Preglednik pamti samo popis istraženih poglavlja u lokalnoj pohrani. Sve funkcije rade i kada lokalna pohrana nije dostupna.
