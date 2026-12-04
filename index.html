@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4361ee">
+  <meta name="description" content="Interaktivni laboratorij singularne dekompozicije: kompresija slika, uklanjanje šuma, PCA, prepoznavanje znamenki i druge primjene SVD-a.">
+  <title>SVD, na djelu. · Interaktivni laboratorij</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="js/math.js"></script>
+  <script defer src="data/images-data.js"></script>
+  <script defer src="data/digits-data.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/visuals.js"></script>
+  <script defer src="js/pca.js"></script>
+  <script defer src="js/signals.js"></script>
+  <script defer src="js/digits.js"></script>
+  <script defer src="js/applications.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#laboratorij">Preskoči na pokuse</a>
+  <header class="topbar">
+    <a class="brand" href="#kompresija" aria-label="SVD laboratorij, početna stranica">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="currentColor"/><path d="M9 22V12m8 13V9m8 11v-6" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>SVD<span class="brand-light"> / laboratorij</span></span>
+    </a>
+    <div class="topbar-right"><span class="topbar-sub">Vizualna (numerička) linearna algebra</span><button class="btn btn-small" id="open-guide">Kako istraživati?</button></div>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy"><span class="eyebrow">PRIMJENE</span><h1 id="page-title">SVD <span>dekompozicija</span></h1><p>Slike, signali i podaci.<br>Pomaknite klizač i pogledajte što se događa.</p><div class="hero-tags"><span>10 interaktivnih pokusa</span></div></div>
+    <div class="hero-equation" aria-label="A jednako U sigma V transponirano">
+      <div class="matrix-equation"><div class="matrix-term"><span class="matrix-letter">A</span><div class="tiny-matrix matrix-a" aria-hidden="true"></div></div><b class="equation-op">=</b><button class="matrix-term factor" data-factor="u" aria-pressed="false" aria-label="Što predstavlja matrica U?"><span class="matrix-letter blue">U</span><div class="tiny-matrix matrix-u" aria-hidden="true"></div></button><button class="matrix-term factor" data-factor="s" aria-pressed="true" aria-label="Što predstavljaju singularne vrijednosti?"><span class="matrix-letter mint">Σ</span><div class="tiny-matrix matrix-s" aria-hidden="true"></div></button><button class="matrix-term factor" data-factor="v" aria-pressed="false" aria-label="Što predstavlja matrica V transponirano?"><span class="matrix-letter amber">V<sup>T</sup></span><div class="tiny-matrix matrix-v" aria-hidden="true"></div></button></div>
+      <p class="factor-caption" id="factor-caption"><strong>Σ određuje važnost.</strong> Veća singularna vrijednost znači snažniji doprinos.</p><span class="micro-hint">Odaberite faktor i vidite njegovu ulogu.</span>
+    </div>
+  </section>
+  <div class="workspace" id="laboratorij">
+    <aside class="sidebar" aria-label="Izbornik pokusa"><div class="sidebar-heading"><span class="eyebrow">ISTRAŽITE PRIMJENE</span><span id="visited-count">1 / 10</span></div><nav id="module-nav" aria-label="Interaktivni pokusi"></nav><div class="sidebar-note"><span class="note-symbol">k</span><p><strong>Mijenja se zadatak.<br>Ideja ostaje ista.</strong><br>Zadržite važne komponente i pratite što ostaje.</p></div><a href="#izvori" class="sources-link" id="sources-link">Oznake, metode i izvori</a></aside>
+    <main id="main-content" tabindex="-1"><div class="chapter-header"><div><span class="eyebrow" id="chapter-group"></span><h2 id="chapter-title"></h2><p id="chapter-description"></p></div><span class="chapter-icon" id="chapter-icon" aria-hidden="true"></span></div><div id="module-content"></div><div class="chapter-bottom"><span id="chapter-counter"></span><button class="btn" id="next-module">Sljedeći pokus</button></div></main>
+  </div>
+  <footer class="site-footer"><span>SVD / laboratorij</span><span>A. Novak (PMF:FO).</span><button id="open-sources">Metode i izvori</button></footer>
+  <dialog id="guide-dialog"><div class="dialog-header"><span class="eyebrow">DOBRO DOŠLI U LABORATORIJ</span><button class="icon-btn close-dialog" aria-label="Zatvori">×</button></div><h2>Najprije predvidite.<br>Zatim pomaknite klizač.</h2><p>Dovoljno je poznavati zapis <span class="math-inline">A = UΣVᵀ</span>. Pokusi pokazuju kako od njega nastaje koristan postupak.</p><ol class="guide-list"><li><strong>Odaberite primjenu.</strong> Možete početi bilo gdje. Geometrija povezuje pokuse s temeljnim teoremom.</li><li><strong>Promijenite jedan parametar.</strong> Usporedite sliku, graf i prikazanu pogrešku.</li><li><strong>Pratite korake metode.</strong> U svakom pokusu pogledajte što čine redci, stupci i zadržane komponente.</li><li><strong>Provjerite intuiciju.</strong> Riješite kratko pitanje ili istraživački zadatak ispod pokusa.</li></ol><div class="insight">Oznaka <strong>k</strong> znači broj zadržanih komponenti. Manji k donosi jednostavniji prikaz. Koristan k ovisi o zadatku.</div><button class="btn btn-primary close-dialog">Krenimo istraživati</button></dialog>
+  <dialog id="sources-dialog"><div class="dialog-header"><span class="eyebrow">ZA ZNATIŽELJNE</span><button class="icon-btn close-dialog" aria-label="Zatvori">×</button></div><h2>Oznake, metode i izvori</h2><div id="sources-content"></div></dialog>
+  <noscript><div class="noscript">Za interaktivne pokuse uključite JavaScript u pregledniku.</div></noscript>
+</body>
+</html>
